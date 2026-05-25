@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TasteTrail — Discover, Cook & Plan Delicious Meals</title>
+<meta name="description" content="TasteTrail is a premium interactive recipe & meal planner. Discover Indian and international recipes, plan meals, build grocery lists, and track nutrition." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="chef">👨‍🍳</div>
+    <div class="spinner"></div>
+    <p>Plating something delicious…</p>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="nav-inner container">
+    <a href="#home" class="brand">
+      <span class="brand-mark">🍴</span>
+      <span class="brand-name">Taste<span>Trail</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#discover">Discover</a>
+      <a href="#indian">Indian</a>
+      <a href="#world">World</a>
+      <a href="#desserts">Desserts</a>
+      <a href="#planner">Planner</a>
+      <a href="#grocery">Grocery</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="timerBtn" title="Cooking Timer">⏲</button>
+      <button class="icon-btn" id="favBtn" title="Favorites">❤️ <span class="badge" id="favCount">0</span></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme">🌙</button>
+      <button class="icon-btn hamburger" id="hamburger" title="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">✨ Over 10,000 recipes, hand-picked</span>
+      <h1 class="display">
+        Cook what you <span class="grad">crave</span>.<br/>
+        Plan what you <span class="grad alt">love</span>.
+      </h1>
+      <p class="lede">Discover trending dishes from around the world, save your favorites, build weekly meal plans, and auto-generate your grocery list — all in one beautiful place.</p>
+      <form class="search" id="searchForm" role="search">
+        <span class="search-ico">🔍</span>
+        <input id="searchInput" type="text" placeholder="Search biryani, pasta, ramen, tacos…" autocomplete="off" />
+        <button type="submit">Search</button>
+        <div class="suggestions" id="suggestions"></div>
+      </form>
+      <div class="hero-ctas">
+        <a href="#discover" class="btn btn-primary">Explore Recipes</a>
+        <a href="#planner" class="btn btn-ghost">Open Meal Planner</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statRecipes">10k+</strong><span>Recipes</span></div>
+        <div><strong>25+</strong><span>Cuisines</span></div>
+        <div><strong>100%</strong><span>Free</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="float-card c1"><img alt="" src="https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg"/><span>Biryani</span></div>
+      <div class="float-card c2"><img alt="" src="https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg"/><span>Ramen</span></div>
+      <div class="float-card c3"><img alt="" src="https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg"/><span>Pasta</span></div>
+      <div class="float-card c4"><img alt="" src="https://www.themealdb.com/images/media/meals/xrttsx1487339558.jpg"/><span>Pancakes</span></div>
+      <div class="glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filters container" id="discover">
+  <div class="section-head">
+    <h2>Discover Recipes</h2>
+    <p>Filter by cuisine, diet, or just dive in.</p>
+  </div>
+  <div class="chips" id="cuisineChips">
+    <button class="chip active" data-cuisine="all">All</button>
+    <button class="chip" data-cuisine="Indian">🇮🇳 Indian</button>
+    <button class="chip" data-cuisine="Italian">🇮🇹 Italian</button>
+    <button class="chip" data-cuisine="Chinese">🇨🇳 Chinese</button>
+    <button class="chip" data-cuisine="Mexican">🇲🇽 Mexican</button>
+    <button class="chip" data-cuisine="Japanese">🇯🇵 Japanese</button>
+    <button class="chip" data-cuisine="Thai">🇹🇭 Thai</button>
+    <button class="chip" data-cuisine="American">🇺🇸 American</button>
+    <button class="chip" data-cuisine="British">🇬🇧 British</button>
+    <button class="chip" data-cuisine="French">🇫🇷 French</button>
+  </div>
+  <div class="chips diet" id="dietChips">
+    <button class="chip ghost active" data-diet="all">Any diet</button>
+    <button class="chip ghost" data-diet="Vegetarian">🥦 Vegetarian</button>
+    <button class="chip ghost" data-diet="Vegan">🌱 Vegan</button>
+    <button class="chip ghost" data-diet="Seafood">🐟 Seafood</button>
+    <button class="chip ghost" data-diet="Chicken">🍗 High Protein</button>
+    <button class="chip ghost" data-diet="Beef">🥩 Low Carb</button>
+    <button class="chip ghost" data-diet="Dessert">🍰 Sweet</button>
+  </div>
+</section>
+
+<!-- TRENDING SLIDER -->
+<section class="container row-section">
+  <div class="row-head"><h3>🔥 Trending Right Now</h3>
+    <div class="row-nav"><button data-row="trending" data-dir="-1">‹</button><button data-row="trending" data-dir="1">›</button></div>
+  </div>
+  <div class="row" id="row-trending"></div>
+</section>
+
+<!-- MAIN GRID -->
+<section class="container">
+  <div id="grid" class="grid"></div>
+  <div id="noResults" class="no-results hidden">
+    <div class="empty">🍳</div>
+    <h4>No recipes match your search</h4>
+    <p>Try another keyword or clear filters.</p>
+  </div>
+</section>
+
+<!-- INDIAN SECTION -->
+<section class="band container" id="indian">
+  <div class="section-head">
+    <h2>🇮🇳 Indian Favorites</h2>
+    <p>Butter Chicken, Biryani, Dosa, Pav Bhaji & more.</p>
+  </div>
+  <div class="row-head"><h3>Loved across India</h3>
+    <div class="row-nav"><button data-row="indian" data-dir="-1">‹</button><button data-row="indian" data-dir="1">›</button></div>
+  </div>
+  <div class="row" id="row-indian"></div>
+</section>
+
+<!-- WORLD SECTION -->
+<section class="container" id="world">
+  <div class="section-head"><h2>🌍 Around the World</h2><p>Travel through flavor — one bite at a time.</p></div>
+  <div class="row-head"><h3>International Cuisine</h3>
+    <div class="row-nav"><button data-row="world" data-dir="-1">‹</button><button data-row="world" data-dir="1">›</button></div>
+  </div>
+  <div class="row" id="row-world"></div>
+</section>
+
+<!-- DESSERTS -->
+<section class="container" id="desserts">
+  <div class="section-head"><h2>🍰 Desserts & Sweets</h2><p>Cakes, pastries, ice cream and Indian sweets.</p></div>
+  <div class="row-head"><h3>Sweet Tooth Picks</h3>
+    <div class="row-nav"><button data-row="dessert" data-dir="-1">‹</button><button data-row="dessert" data-dir="1">›</button></div>
+  </div>
+  <div class="row" id="row-dessert"></div>
+</section>
+
+<!-- STREET FOOD / QUICK -->
+<section class="container">
+  <div class="section-head"><h2>🌮 Street Food & Quick Bites</h2><p>Burgers, momos, tacos, sandwiches.</p></div>
+  <div class="row-head"><h3>Grab & Go</h3>
+    <div class="row-nav"><button data-row="street" data-dir="-1">‹</button><button data-row="street" data-dir="1">›</button></div>
+  </div>
+  <div class="row" id="row-street"></div>
+</section>
+
+<!-- MEAL PLANNER -->
+<section class="band container" id="planner">
+  <div class="section-head"><h2>🍱 Weekly Meal Planner</h2><p>Drag any recipe card here, or click a slot to assign saved favorites.</p></div>
+  <div class="planner-controls">
+    <button class="btn btn-ghost" id="clearPlan">Clear week</button>
+    <button class="btn btn-primary" id="genGrocery">Generate grocery list →</button>
+  </div>
+  <div class="planner" id="plannerGrid"></div>
+</section>
+
+<!-- GROCERY -->
+<section class="container" id="grocery">
+  <div class="section-head"><h2>🛒 Grocery List</h2><p>Auto-built from your meal plan and favorites.</p></div>
+  <div class="grocery-wrap">
+    <ul class="grocery" id="groceryList"></ul>
+    <div class="grocery-actions">
+      <button class="btn btn-ghost" id="addFavToGrocery">Add favorites</button>
+      <button class="btn btn-ghost" id="clearGrocery">Clear list</button>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="band container" id="dashboard">
+  <div class="section-head"><h2>📊 Nutrition Dashboard</h2><p>Estimated totals from your favorites & meal plan.</p></div>
+  <div class="dash">
+    <div class="dash-card"><span>Calories</span><strong id="dCal">0</strong><div class="bar"><i id="bCal"></i></div></div>
+    <div class="dash-card"><span>Protein (g)</span><strong id="dPro">0</strong><div class="bar"><i id="bPro"></i></div></div>
+    <div class="dash-card"><span>Carbs (g)</span><strong id="dCarb">0</strong><div class="bar"><i id="bCarb"></i></div></div>
+    <div class="dash-card"><span>Fats (g)</span><strong id="dFat">0</strong><div class="bar"><i id="bFat"></i></div></div>
+    <div class="dash-card"><span>Saved Recipes</span><strong id="dSaved">0</strong><div class="bar"><i id="bSaved"></i></div></div>
+    <div class="dash-card"><span>Healthy Ratio</span><strong id="dHealth">0%</strong><div class="bar"><i id="bHealth"></i></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand"><span class="brand-mark">🍴</span><span class="brand-name">Taste<span>Trail</span></span></div>
+      <p class="muted">Cook what you crave. Plan what you love.</p>
+    </div>
+    <div>
+      <h5>Categories</h5>
+      <a href="#indian">Indian</a><a href="#world">World</a><a href="#desserts">Desserts</a>
+    </div>
+    <div>
+      <h5>Product</h5>
+      <a href="#planner">Meal Planner</a><a href="#grocery">Grocery</a><a href="#dashboard">Dashboard</a>
+    </div>
+    <div>
+      <h5>Newsletter</h5>
+      <form class="newsletter" onsubmit="event.preventDefault();this.querySelector('input').value='';this.nextElementSibling.textContent='✅ Subscribed!'">
+        <input type="email" placeholder="you@kitchen.com" required/>
+        <button class="btn btn-primary">Join</button>
+      </form>
+      <small class="muted"></small>
+      <div class="social">
+        <a href="#">𝕏</a><a href="#">📘</a><a href="#">📸</a><a href="#">▶️</a>
+      </div>
+    </div>
+  </div>
+  <div class="container copy">© <span id="yr"></span> TasteTrail. Crafted with 🧡 for food lovers.</div>
+</footer>
+
+<!-- RECIPE MODAL -->
+<div class="modal" id="recipeModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal" id="videoModal" hidden>
+  <div class="modal-backdrop" data-close-video></div>
+  <div class="modal-card video">
+    <button class="modal-close" data-close-video>✕</button>
+    <div class="video-frame" id="videoFrame"></div>
+  </div>
+</div>
+
+<!-- TIMER DRAWER -->
+<aside class="drawer" id="timerDrawer">
+  <div class="drawer-head">
+    <h4>⏲ Cooking Timers</h4>
+    <button class="icon-btn" id="closeTimer">✕</button>
+  </div>
+  <form class="timer-form" id="timerForm">
+    <input id="timerLabel" placeholder="What are you cooking?" required/>
+    <input id="timerMin" type="number" min="1" max="240" value="10" required/>
+    <button class="btn btn-primary">Start</button>
+  </form>
+  <ul class="timers" id="timers"></ul>
+</aside>
+
+<!-- FAVORITES DRAWER -->
+<aside class="drawer right" id="favDrawer">
+  <div class="drawer-head">
+    <h4>❤️ Your Favorites</h4>
+    <button class="icon-btn" id="closeFav">✕</button>
+  </div>
+  <div id="favList" class="fav-list"></div>
+</aside>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="/script.js" defer></script>
+</body>
+</html>
